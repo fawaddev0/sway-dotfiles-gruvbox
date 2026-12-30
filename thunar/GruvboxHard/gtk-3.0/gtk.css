@@ -1,0 +1,40 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@import "colors.css";
+@define-color theme_bg_color @base;
+@define-color theme_fg_color @paper;
+@define-color theme_base_color @ink;
+@define-color theme_text_color @paper;
+@define-color theme_selected_bg_color @gold;
+@define-color theme_selected_fg_color @ink;
+window.background, dialog, toolbar, menubar, headerbar, statusbar, notebook > header, menu, popover {
+  background: @base;
+  color: @paper;
+  border-color: @edge;
+  text-shadow: none;
+}
+.view, treeview.view, iconview, textview text, scrolledwindow, notebook > stack {
+  background-color: @ink;
+  color: @paper;
+}
+.sidebar, .sidebar .view, .sidebar row, .shortcuts-pane .view {
+  background-color: @base;
+  color: @muted;
+}
+button, entry, treeview header button {
+  background: @panel;
+  border-color: @edge;
+  color: @paper;
+  text-shadow: none;
+  box-shadow: none;
+}
+button:hover, .view:hover, .sidebar row:hover { background: @edge; color: @cream; }
+button:checked, button:active, menuitem:hover, .view:selected, .view:selected:focus,
+.sidebar row:selected, selection, entry selection {
+  background: @gold;
+  color: @ink;
+  text-shadow: none;
+}
+entry:focus, notebook > header tab:checked { border-color: @gold; box-shadow: inset 0 -2px @gold; }
+notebook > header tab:checked { color: @gold; }
+scrollbar slider { background: @muted; }
+separator { background: @panel; }

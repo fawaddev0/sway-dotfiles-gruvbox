@@ -1,0 +1,21 @@
+#!/bin/sh
+wofi --dmenu --prompt 'Super shortcuts' --width 560 --height 490 --cache-file /dev/null >/dev/null <<'KEYS'
+Return        Terminal
+D             App launcher
+B             Browser
+E / Shift E   Thunar / Ranger
+N / T         Neovim / tmux
+Shift N       Notifications
+1–0           Workspace · add Shift to move window
+H J K L       Focus · add Shift to move window
+G / V         Horizontal / vertical split
+W / S / Z     Tabs / stack / split
+F             Fullscreen
+R             Resize · Esc to finish
+Shift Space   Float window
+Q       Close window
+Shift S       Select screenshot · Print for full screen
+Shift C       Reload Sway
+Ctrl L        Lock screen
+Esc           Session menu
+KEYS

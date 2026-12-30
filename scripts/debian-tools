@@ -1,0 +1,37 @@
+#!/bin/bash
+# Install missing Debian tools under the user account using the signed APT index.
+set -euo pipefail
+prefix="$HOME/.local/share/sway-desktop"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+mkdir -p "$prefix" "$HOME/.local/bin" "$HOME/.local/share/applications"
+fetch() {
+    local package=$1 version metadata filename digest
+    version=$(LC_ALL=C apt-cache policy "$package" | awk '/Candidate:/ {print $2}')
+    metadata=$(apt-cache show "$package=$version")
+    filename=$(awk '/^Filename:/ {print $2; exit}' <<< "$metadata")
+    digest=$(awk '/^SHA256:/ {print $2; exit}' <<< "$metadata")
+    [[ "$filename" = pool/* && "$digest" =~ ^[a-f0-9]{64}$ ]]
+    echo "Installing $package $version"
+    curl -fsSL --retry 2 "https://deb.debian.org/debian/$filename" -o "$work/$package.deb"
+    echo "$digest  $work/$package.deb" | sha256sum --check --status
+    dpkg-deb -x "$work/$package.deb" "$prefix"
+}
+link() {
+    if [[ ! -e $2 && ! -L $2 ]]; then ln -s "$1" "$2"; fi
+}
+for tool in alacritty swaylock swayidle playerctl; do
+    if [[ ! -x /usr/bin/$tool ]]; then
+        fetch "$tool"
+        link "$prefix/usr/bin/$tool" "$HOME/.local/bin/$tool"
+    fi
+done
+if [[ -f $prefix/usr/share/applications/Alacritty.desktop ]]; then
+    link "$prefix/usr/share/applications/Alacritty.desktop" "$HOME/.local/share/applications/Alacritty.desktop"
+    mkdir -p "$HOME/.local/share/icons/hicolor/scalable/apps"
+    link "$prefix/usr/share/icons/hicolor/scalable/apps/Alacritty.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/Alacritty.svg"
+fi
+if [[ ! -x /usr/libexec/polkit-mate-authentication-agent-1 ]]; then
+    fetch mate-polkit
+    fetch mate-polkit-common
+fi

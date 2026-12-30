@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+dir="$(xdg-user-dir PICTURES)/Screenshots"
+mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S-%N).png"
+if [ "${1:-}" = region ]; then
+    selection=$(slurp -b 1d202188 -c fabd2fff -w 2) || exit 0
+    grim -g "$selection" "$file"
+else
+    grim "$file"
+fi
+wl-copy -t image/png < "$file"
+notify-send 'Screenshot copied' "$file"

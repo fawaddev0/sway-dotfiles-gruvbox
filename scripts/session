@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+choice=$(printf '%s\n' 'Lock' 'Suspend' 'Log out' 'Restart' 'Shut down' | wofi --dmenu --prompt Session --width 340 --height 336 --cache-file /dev/null) || exit 0
+case "$choice" in
+    Lock) exec swaylock ;;
+    Suspend) swaylock -f && exec systemctl suspend ;;
+    'Log out'|Restart|'Shut down')
+        answer=$(printf 'Cancel\n%s\n' "$choice" | wofi --dmenu --prompt 'Confirm' --width 340 --height 190 --cache-file /dev/null) || exit 0
+        [ "$answer" = "$choice" ] || exit 0
+        case "$choice" in
+            'Log out') exec swaymsg exit ;;
+            Restart) exec systemctl reboot ;;
+            'Shut down') exec systemctl poweroff ;;
+        esac ;;
+esac

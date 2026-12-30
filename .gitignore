@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.swp
+*~
+/ranger/bookmarks
+/ranger/history
+/ranger/tagged
+/wofi/*.cache

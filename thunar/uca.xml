@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+  <action>
+    <icon>utilities-terminal</icon><name>Open Alacritty Here</name>
+    <unique-id>1735500000000000-1</unique-id>
+    <command>alacritty --working-directory %f</command>
+    <description>Open a terminal in this folder</description>
+    <patterns>*</patterns><directories/>
+  </action>
+  <action>
+    <icon>accessories-text-editor</icon><name>Edit in Neovim</name>
+    <unique-id>1735500000000000-2</unique-id>
+    <command>alacritty -e nvim -- %F</command>
+    <description>Open selected files in Neovim</description>
+    <patterns>*</patterns><text-files/><other-files/>
+  </action>
+</actions>

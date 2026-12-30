@@ -1,0 +1,41 @@
+#!/bin/sh
+# Keep these defaults local to applications started from Sway.
+set -eu
+base="$HOME/.config/sway-desktop"
+export PATH="$base/scripts/bin:$HOME/.local/bin:$PATH"
+export TERMINAL=alacritty EDITOR=nvim VISUAL=nvim
+export XDG_CURRENT_DESKTOP=sway
+case "$1" in
+    brightness-up|brightness-down)
+        # brightnessctl takes the minimum in hardware units and caps at max.
+        device=intel_backlight
+        max=$(brightnessctl -d "$device" max)
+        [ "$max" -gt 0 ] || exit 1
+        minimum=$(( (max + 9) / 10 ))
+        case "$1" in
+            brightness-up) step=+5% ;;
+            brightness-down) step=5%- ;;
+        esac
+        exec brightnessctl -d "$device" --min-value="$minimum" set "$step"
+        ;;
+    services)
+        swaync &
+        nm-applet --indicator &
+        for agent in /usr/libexec/polkit-mate-authentication-agent-1 "$HOME/.local/share/sway-desktop/usr/libexec/polkit-mate-authentication-agent-1"; do
+            if [ -x "$agent" ]; then
+                "$agent" &
+                break
+            fi
+        done
+        exec swayidle -w timeout 600 'swaylock -f' \
+            timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+            before-sleep 'swaylock -f' lock 'swaylock -f'
+        ;;
+    session|screenshot|shortcuts)
+        tool=$1
+        shift
+        exec "$base/scripts/$tool" "$@"
+        ;;
+    browser) exec x-www-browser ;;
+    *) exec "$@" ;;
+esac

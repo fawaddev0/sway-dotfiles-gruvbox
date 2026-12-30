@@ -1,0 +1,3 @@
+#!/bin/sh
+# Apply the GTK theme only to Thunar and its children.
+exec env GTK_THEME=GruvboxHard /usr/bin/thunar "$@"

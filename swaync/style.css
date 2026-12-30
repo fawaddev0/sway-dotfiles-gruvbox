@@ -1,0 +1,18 @@
+@import "/etc/xdg/swaync/style.css";
+@import "colors.css";
+@define-color cc-bg @ink;
+@define-color noti-border-color @edge;
+@define-color noti-bg @base;
+@define-color noti-bg-opaque @base;
+@define-color noti-bg-darker @ink;
+@define-color noti-bg-hover @panel;
+@define-color noti-bg-hover-opaque @panel;
+@define-color noti-bg-focus @panel;
+@define-color text-color @paper;
+@define-color text-color-disabled @muted;
+@define-color bg-selected @gold;
+.control-center { border: 1px solid @edge; border-radius: 6px; }
+.notification-row .notification-background .notification { border-radius: 6px; }
+.notification-row .notification-background .notification.critical { border-color: @coral; }
+.widget-title, .summary { color: @gold; }
+.widget-dnd switch:checked { background: @aqua; }

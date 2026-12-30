@@ -1,0 +1,13 @@
+width=540
+height=450
+location=center
+stylesheet=style.css
+prompt=Search apps
+allow_images=true
+image_size=25
+insensitive=true
+matching=fuzzy
+hide_scroll=true
+term=alacritty
+gtk_dark=true
+no_actions=true
