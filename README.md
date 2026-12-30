@@ -4,6 +4,11 @@ A Debian 13 desktop with 2 px borders, a compact top bar and JetBrainsMono Nerd 
 
 The **Sway** login session reads `~/.config/sway/config`. GNOME remains available. The installer never changes the display manager, logs anyone out or reloads a running session.
 
+## Screenshots
+![Desktop](screenshots/s2.png)
+
+![Menu](screenshots/s1.png)
+
 ## Shortcuts
 
 Super is the Windows key. **Super + /** opens a searchable shortcut guide. Right-clicking the Debian icon also opens it.
